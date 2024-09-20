@@ -80,6 +80,7 @@ Returns the information about the current user that is logged in.
         "lastName": "Smith",
         "email": "john.smith@gmail.com",
         "username": "JohnSmith",
+        "userImage": "https://podvox.net/images/userImage.png"
       }
     }
     ```
@@ -135,7 +136,8 @@ information.
         "firstName": "John",
         "lastName": "Smith",
         "email": "john.smith@gmail.com",
-        "username": "JohnSmith"
+        "username": "JohnSmith",
+        "userImage": "https://podvox.net/images/userImage.png"
       }
     }
     ```
@@ -193,6 +195,7 @@ user's information.
       "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
+      "userImage:" "https://podvox.net/images/userImage.png"
       "password": "secret password"
     }
     ```
@@ -210,7 +213,8 @@ user's information.
         "firstName": "John",
         "lastName": "Smith",
         "email": "john.smith@gmail.com",
-        "username": "JohnSmith"
+        "username": "JohnSmith",
+        "userImage:" "https://podvox.net/images/userImage.png"
       }
     }
     ```
@@ -257,6 +261,7 @@ user's information.
       "errors": {
         "email": "Invalid email",
         "username": "Username is required",
+        "userImage:" "User image is required",
         "firstName": "First Name is required",
         "lastName": "Last Name is required"
       }
@@ -361,7 +366,7 @@ Returns the details of a show specified by its id.
 * Request
   <!--!!START SILENT -->
   * Method: GET
-  * URL: /api/spots/:spotId
+  * URL: /api/shows/:showId
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -413,7 +418,7 @@ Creates and returns a new show.
 * Request
   <!--!!START SILENT -->
   * Method: POST
-  * URL: /api/spots
+  * URL: /api/shows
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -482,68 +487,16 @@ Creates and returns a new show.
     }
     ```
 
-### Add an Image to a Spot based on the Spot's id
+### Edit a Show
 
-Create and return a new image for a spot specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
-* Request
-  <!--!!START SILENT -->
-  * Method: POST
-  * URL: /api/spots/:spotId/images
-  <!--!!END -->
-  <!--!!ADD -->
-  <!-- * Method: ? -->
-  <!-- * URL: ? -->
-  <!--!!END_ADD -->
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url",
-      "preview": true
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url",
-      "preview": true
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Spot couldn't be found"
-    }
-    ```
-
-### Edit a Spot
-
-Updates and returns an existing spot.
+Updates and returns an existing show.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Show must belong to the current user
 * Request
   <!--!!START SILENT -->
   * Method: PUT
-  * URL: /api/spots/:spotId
+  * URL: /api/shows/:showId
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -555,15 +508,15 @@ Updates and returns an existing spot.
 
     ```json
     {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
+      "showTitle": "The Podcast Show",
+      "showSubtitle": "Where people hear things with their ears!",
+      "showDesc": "This show is perhaps the second most important piece of media ever to grace a human ear...",
+      "author": "Jane Smith",
+      "showLink": "https://podvox.net/thepodcastshow",
+      "category": ["Lifestyle & Entertainment"["Comedy", "Music"]],
+      "showImage": "https://podvox.net/thepodcastshow/images/showImage2.png",
+      "language": "English",
+      "explicit": false
     }
     ```
 
@@ -576,18 +529,18 @@ Updates and returns an existing spot.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
+      "userId": 1,
+      "showTitle": "The Podcast Show",
+      "showSubtitle": "Where people hear things with their ears!",
+      "showDesc": "This show is perhaps the second most important piece of media ever to grace a human ear...",
+      "author": "Jane Smith",
+      "showLink": "https://podvox.net/thepodcastshow",
+      "category": ["Lifestyle & Entertainment"["Comedy", "Music"]],
+      "showImage": "https://podvox.net/thepodcastshow/images/showImage2.png",
+      "language": "English",
+      "explicit": false,
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "updatedAt": "2021-11-19 20:39:36",
     }
     ```
 
@@ -601,20 +554,18 @@ Updates and returns an existing spot.
     {
       "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
       "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
+        "showTitle": "Show title is required",
+        "showDesc": "Show description is required",
+        "author": "Author is required",
+        "showLink": "Show link is required",
+        "category": "Category is required",
+        "showImage": "Show image is required",
+        "language": "Language is required"
       }
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Show with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -622,20 +573,20 @@ Updates and returns an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Show couldn't be found"
     }
     ```
 
-### Delete a Spot
+### Delete a Show
 
-Deletes an existing spot.
+Deletes an existing show.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Show must belong to the current user
 * Request
   <!--!!START SILENT -->
   * Method: DELETE
-  * URL: /api/spots/:spotId
+  * URL: /api/shows/:showId
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -655,7 +606,7 @@ Deletes an existing spot.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Show with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -663,83 +614,21 @@ Deletes an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Show couldn't be found"
     }
     ```
 
-## REVIEWS
+## EPISODES
 
-### Get all Reviews of the Current User
+### Get all Episodes by showId
 
-Returns all the reviews written by the current user.
-
-* Require Authentication: true
-* Request
-  <!--!!START SILENT -->
-  * Method: GET
-  * URL: /api/reviews/current
-  <!--!!END -->
-  <!--!!ADD -->
-  <!-- * Method: ? -->
-  <!-- * URL: ? -->
-  <!--!!END_ADD -->
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Reviews": [
-        {
-          "id": 1,
-          "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
-          "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
-            "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "Spot": {
-            "id": 1,
-            "ownerId": 1,
-            "address": "123 Disney Lane",
-            "city": "San Francisco",
-            "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
-            "name": "App Academy",
-            "price": 123,
-            "previewImage": "image url"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ]
-        }
-      ]
-    }
-    ```
-
-### Get all Reviews by a Spot's id
-
-Returns all the reviews that belong to a spot specified by id.
+Returns all the episodes of a given show using the showId.
 
 * Require Authentication: false
 * Request
   <!--!!START SILENT -->
   * Method: GET
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/shows/:showId/episodes
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -755,32 +644,73 @@ Returns all the reviews that belong to a spot specified by id.
 
     ```json
     {
-      "Reviews": [
+      "Episodes": [
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
-          "stars": 5,
+          "showId": 1,
+          "episodeTitle": "Possible Inagural Hobbit-hole",
+          "episodeDesc": "You couldn't ask for a better description of a podcast episode, it's literally impossible...",
+          "pubDate": "2021-11-19 20:39:36",
+          "duration": 2040, // seconds
+          "size": 16849690, // bytes
+          "tags": "fantastic, amazing, outstanding...", // csv
+          "episodeImage": "https://podvox.net/images/shows/episodes/episodeImage.png",
+          "explicit": false,
+          "published": true,
+          "prefix": "https://chrt.fm/track/AAE9G3/",
+          "downloads": 2560,
           "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
-            "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ],
+          "updatedAt": "2021-11-19 20:39:36",
         }
       ]
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+### Get episode by id
+
+Returns one episode specified by episode id.
+
+* Require Authentication: false
+* Request
+  <!--!!START SILENT -->
+  * Method: GET
+  * URL: /api/shows/:showId/episodes/:episodeId
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "showId": 1,
+      "episodeTitle": "Possible Inagural Hobbit-hole",
+      "episodeDesc": "You couldn't ask for a better description of a podcast episode, it's literally impossible...",
+      "pubDate": "2021-11-19 20:39:36",
+      "duration": 2040, // seconds
+      "size": 16849690, // bytes
+      "tags": "fantastic, amazing, outstanding...", // csv
+      "episodeImage": "https://podvox.net/images/shows/episodes/episodeImage.png",
+      "explicit": false,
+      "published": true,
+      "prefix": "https://chrt.fm/track/AAE9G3/",
+      "downloads": 2560,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+* Error response: Couldn't find an episode with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -788,19 +718,19 @@ Returns all the reviews that belong to a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Episode couldn't be found"
     }
     ```
 
-### Create a Review for a Spot based on the Spot's id
+### Create an Episode for a Show based on the Show's id
 
-Create and return a new review for a spot specified by id.
+Create and return a new episode for a show specified by id.
 
 * Require Authentication: true
 * Request
   <!--!!START SILENT -->
   * Method: POST
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/shows/:showId/episodes/
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -812,8 +742,17 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "episodeTitle": "Possible Inagural Hobbit-hole",
+      "episodeDesc": "You couldn't ask for a better description of a podcast episode, it's literally impossible...",
+      "pubDate": null,
+      "duration": 2040, // seconds
+      "size": 16849690, // bytes
+      "tags": "fantastic, amazing, outstanding...", // csv
+      "episodeImage": "https://podvox.net/images/shows/episodes/episodeImage.png",
+      "explicit": false,
+      "published": false,
+      "prefix": "https://chrt.fm/track/AAE9G3/",
+      "downloads": 0,
     }
     ```
 
@@ -827,11 +766,20 @@ Create and return a new review for a spot specified by id.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "showId": 1,
+      "episodeTitle": "Possible Inagural Hobbit-hole",
+      "episodeDesc": "You couldn't ask for a better description of a podcast episode, it's literally impossible...",
+      "pubDate": "2021-11-19 20:39:36",
+      "duration": 2040, // seconds
+      "size": 16849690, // bytes
+      "tags": "fantastic, amazing, outstanding...", // csv
+      "episodeImage": "https://podvox.net/images/shows/episodes/episodeImage.png",
+      "explicit": false,
+      "published": true,
+      "prefix": "https://chrt.fm/track/AAE9G3/",
+      "downloads": 2560,
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "updatedAt": "2021-11-19 20:39:36",
     }
     ```
 
@@ -845,13 +793,17 @@ Create and return a new review for a spot specified by id.
     {
       "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
       "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5",
+        "episodeTitle": "Episode title is required",
+        "episodeDesc": "Episode description is required",
+        "duration": "Duration is required",
+        "size": "Size is required",
+        "explicit": "Explicit setting is required",
+        "duration": "Duration is required"
       }
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Show with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -859,19 +811,140 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Show couldn't be found"
     }
     ```
 
-* Error response: Review from the current user already exists for the Spot
-  * Status Code: 500
+### Update an Episode based on the episode's id
+
+Update and return an episode specified by the episode's id.
+
+* Require Authentication: true
+* Request
+  <!--!!START SILENT -->
+  * Method: PUT
+  * URL: /api/shows/:showId/episodes/:episodeId
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "User already has a review for this spot"
+      "episodeTitle": "Possible Inagural Hobbit-holio",
+      "episodeDesc": "You couldn't ask for a better description of a podcast episode, it's impossible...",
+      "pubDate": null,
+      "duration": 3040, // seconds
+      "size": 19849690, // bytes
+      "tags": "fantastic, amazing, outstanding...", // csv
+      "episodeImage": "https://podvox.net/images/shows/episodes/episodeImage.png",
+      "explicit": false,
+      "published": false,
+      "prefix": null,
+      "downloads": 0
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "showId": 1,
+      "episodeTitle": "Possible Inagural Hobbit-holio",
+      "episodeDesc": "You couldn't ask for a better description of a podcast episode, it's impossible...",
+      "pubDate": null,
+      "duration": 3040, // seconds
+      "size": 19849690, // bytes
+      "tags": "fantastic, amazing, outstanding...", // csv
+      "episodeImage": "https://podvox.net/images/shows/episodes/episodeImage.png",
+      "explicit": false,
+      "published": false,
+      "prefix": null,
+      "downloads": 0,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "episodeTitle": "Episode title is required",
+        "episodeDesc": "Episode description is required",
+        "duration": "Duration is required",
+        "size": "Size is required",
+        "explicit": "Explicit setting is required",
+        "duration": "Duration is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find an Episode with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Episode couldn't be found"
+    }
+    ```
+### Delete an Episode based on the episode's id
+
+Delete an existing review.
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+  <!--!!START SILENT -->
+  * Method: DELETE
+  * URL: /api/shows/:showId/episodes/:episodeId
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find an Episode with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Episode couldn't be found"
     }
     ```
 
